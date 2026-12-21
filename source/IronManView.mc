@@ -68,11 +68,11 @@ class IronManView extends WatchUi.WatchFace {
 
         // Time - large, gold
         dc.setColor(COLOR_GOLD, COLOR_TRANSPARENT);
-        dc.drawText(width / 2, 35, Graphics.FONT_NUMBER_MEDIUM, timeStr, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(width / 2, 30, Graphics.FONT_NUMBER_MEDIUM, timeStr, Graphics.TEXT_JUSTIFY_CENTER);
 
         // Date - smaller, dim white
         dc.setColor(COLOR_TEXT_DIM, COLOR_TRANSPARENT);
-        dc.drawText(width / 2, 75, Graphics.FONT_TINY, dateStr, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(width / 2, 92, Graphics.FONT_TINY, dateStr, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // === ARC REACTOR (centerpiece) ===
@@ -108,10 +108,10 @@ class IronManView extends WatchUi.WatchFace {
         dc.setColor(COLOR_TEXT, COLOR_TEXT);
         dc.fillCircle(cx, cy, radius - 20);
 
-        // Triangular arcs (Iron Man markup)
+        // Triangular arcs (Iron Man markup) - dessinés sur le coeur lumineux
         dc.setColor(COLOR_BG, COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        var triRadius = radius - 8;
+        dc.setPenWidth(3);
+        var triRadius = radius - 27;
         for (var i = 0; i < 3; i++) {
             var angle = (120 * i) - 90;
             var rad = angle * Math.PI / 180;
@@ -145,17 +145,17 @@ class IronManView extends WatchUi.WatchFace {
         var margin = 15;
 
         // --- Left panel : Steps ---
-        drawDataPanel(dc, margin, cy - 60, panelW, panelH, "PAS", steps.format("%d"), COLOR_GOLD);
+        drawDataPanel(dc, margin, cy - 70, panelW, panelH, "PAS", steps.format("%d"), COLOR_GOLD);
 
         // --- Right panel : Heart Rate ---
         var hrStr = heartRate > 0 ? heartRate.format("%d") : "--";
-        drawDataPanel(dc, width - margin - panelW, cy - 60, panelW, panelH, "CŒUR", hrStr, COLOR_RED);
+        drawDataPanel(dc, width - margin - panelW, cy - 70, panelW, panelH, "COEUR", hrStr, COLOR_RED);
 
         // --- Bottom left : Calories ---
-        drawDataPanel(dc, margin, cy + 30, panelW, panelH, "KCAL", calories.format("%d"), COLOR_ARC_CYAN);
+        drawDataPanel(dc, margin, cy + 20, panelW, panelH, "KCAL", calories.format("%d"), COLOR_ARC_CYAN);
 
         // --- Bottom right : Battery ---
-        drawDataPanel(dc, width - margin - panelW, cy + 30, panelW, panelH, "BATTERIE", batteryPct, 
+        drawDataPanel(dc, width - margin - panelW, cy + 20, panelW, panelH, "BATTERIE", batteryPct,
             battery > 20 ? COLOR_GOLD : COLOR_RED);
     }
 

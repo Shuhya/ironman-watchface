@@ -2,6 +2,8 @@
 
 Watch face personnalisée **Iron Man** pour Garmin Vivoactive 5 (AMOLED 390×390 rond).
 
+![Aperçu de la watch face Iron Man](docs/preview.png)
+
 ## 🎨 Design
 
 - ⚡ **Arc reactor** central animé avec pulse cyan
@@ -15,12 +17,15 @@ Watch face personnalisée **Iron Man** pour Garmin Vivoactive 5 (AMOLED 390×390
 ironman-watchface/
 ├── manifest.xml           # Métadonnées app Connect IQ
 ├── monkey.jungle          # Config de build
+├── docs/
+│   └── preview.png        # Aperçu visuel de la watch face
 ├── resources/
-│   ├── resources.xml      # Déclaration des ressources
-│   └── strings.xml        # Textes de l'app
-└── source/
-    ├── IronManApp.mc      # Point d'entrée
-    └── IronManView.mc     # Logique d'affichage
+│   └── resources.xml      # Déclaration des ressources
+├── source/
+│   ├── IronManApp.mc      # Point d'entrée
+│   └── IronManView.mc     # Logique d'affichage
+└── tools/
+    └── generate_preview.py # Générateur d'aperçu (Python + Pillow)
 ```
 
 ## 🔧 Prérequis
@@ -64,6 +69,18 @@ const COLOR_RED       = 0xCC0000;  // Rouge Iron Man
 const COLOR_GOLD      = 0xFFD700;  // Or
 const COLOR_ARC_CYAN  = 0x00D4FF;  // Cyan arc reactor
 ```
+
+### Régénérer l'aperçu
+
+L'image `docs/preview.png` est générée par `tools/generate_preview.py` (Python + Pillow,
+sans besoin du SDK Garmin) :
+
+```bash
+pip install pillow
+python3 tools/generate_preview.py docs/preview.png
+```
+
+Utile pour itérer sur le design avant de compiler.
 
 ## 📝 License
 
