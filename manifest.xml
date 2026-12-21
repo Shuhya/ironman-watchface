@@ -1,0 +1,12 @@
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application id="com.ironman.watchface" entry="IronManApp" launcherIcon="@Drawables.LauncherIcon" name="@Strings.AppName" type="watch-face" version="1.0.0">
+        <iq:products>
+            <iq:product id="vivoactive5"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="position"/>
+            <iq:uses-permission id="sensor"/>
+            <iq:uses-permission id="userprofile"/>
+        </iq:permissions>
+    </iq:application>
+</iq:manifest>

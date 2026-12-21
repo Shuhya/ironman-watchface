@@ -1,0 +1,10 @@
+using Toybox.WatchUi;
+
+project ironman_watchface {
+    target vivoactive5
+    build watch-face {
+        source source/IronManApp.mc
+        source source/IronManView.mc
+        resource resources/resources.xml
+    }
+}
